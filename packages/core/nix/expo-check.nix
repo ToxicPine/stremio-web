@@ -6,6 +6,9 @@
   unzip,
   androidenv,
   bindings,
+  moduleName ? "core",
+  bindingsPackage ? "org/stremio/core/generated",
+  moduleSources ? ../platform/android/src/main/java/org/stremio/core,
 }:
 
 let
@@ -37,7 +40,7 @@ let
         toolsVersion = null;
       }).platforms;
 in
-runCommand "stremio-core-expo-check"
+runCommand "stremio-${moduleName}-expo-check"
   {
     nativeBuildInputs = [
       compiler
@@ -48,8 +51,8 @@ runCommand "stremio-core-expo-check"
     unzip -p ${expo} classes.jar > expo.jar
     unzip -p ${kolibri} classes.jar > kolibri.jar
     androidJar=$(find ${platform}/libexec/android-sdk/platforms -name android.jar -print -quit)
-    kotlinc ${bindings}/kotlin/org/stremio/core/generated/*.kt \
-      ${../platform/android/src/main/java/org/stremio/core}/*.kt \
+    kotlinc ${bindings}/kotlin/${bindingsPackage}/*.kt \
+      ${moduleSources}/*.kt \
       -Xplugin=${plugin} \
       -cp expo.jar:kolibri.jar:${runtime}:${jna}:${coroutines}:$androidJar \
       -d $out

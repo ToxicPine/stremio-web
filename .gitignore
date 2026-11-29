@@ -22,6 +22,9 @@ todos.json
 result
 result-core
 result-android
+result-backend
+result-media
+target/
 
 # Expo, Metro, and Tamagui outputs
 .expo/

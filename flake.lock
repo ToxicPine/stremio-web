@@ -121,7 +121,8 @@
       "inputs": {
         "bun2nix": "bun2nix",
         "core": "core",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "streaming": "streaming"
       }
     },
     "rust-overlay": {
@@ -144,6 +145,25 @@
         "repo": "rust-overlay",
         "type": "github"
       }
+    },
+    "streaming": {
+      "inputs": {
+        "core": [
+          "core"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./packages/streaming",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/streaming",
+        "type": "path"
+      },
+      "parent": []
     },
     "stremio-core": {
       "flake": false,

@@ -1011,6 +1011,7 @@
   };
   "@stremio/core" = copyPathToStore ../packages/core;
   "@stremio/mobile" = copyPathToStore ../apps/mobile;
+  "@stremio/streaming" = copyPathToStore ../packages/streaming;
   "@stremio/web" = copyPathToStore ../apps/web;
   "@tamagui/accordion@3.3.3" = fetchurl {
     url = "https://registry.npmjs.org/@tamagui/accordion/-/accordion-3.3.3.tgz";

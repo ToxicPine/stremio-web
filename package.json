@@ -10,11 +10,15 @@
   "scripts": {
     "postinstall": "bun2nix --copy-prefix ../ > nix/dependencies.nix",
     "core:build": "nix build ./packages/core#bindings --out-link packages/core/result-core",
-    "dev": "bun run --filter @stremio/web dev",
+    "dev": "bun packages/streaming/platform/web/external.ts dev",
+    "dev:bundled": "bun packages/streaming/platform/web/bundled.ts dev",
+    "start": "bun packages/streaming/platform/web/external.ts start",
     "build": "bun run --workspaces --if-present build",
-    "preview": "bun run --filter @stremio/web preview",
-    "fmt": "bun fmt --no-script && rustfmt --config-path packages/core/rust/rustfmt.toml packages/core/rust/src/lib.rs packages/core/rust/contract/src/lib.rs packages/core/rust/contract/src/bin/types.rs",
-    "fmt:check": "bun fmt --no-script --check && rustfmt --config-path packages/core/rust/rustfmt.toml --check packages/core/rust/src/lib.rs packages/core/rust/contract/src/lib.rs packages/core/rust/contract/src/bin/types.rs",
+    "build:bundled": "STREMIO_STREAMING_MODE=bundled bun run build",
+    "build:external": "STREMIO_STREAMING_MODE=external bun run build",
+    "preview": "bun packages/streaming/platform/web/external.ts start",
+    "fmt": "bun fmt --no-script && rustfmt --config-path packages/core/rust/rustfmt.toml packages/core/rust/src/lib.rs packages/core/rust/contract/src/lib.rs packages/core/rust/contract/src/bin/types.rs && rustfmt --edition 2024 packages/streaming/rust/src/lib.rs packages/streaming/rust/src/main.rs && nixfmt flake.nix nix/app.nix nix/native-shell.nix packages/core/nix/expo-check.nix packages/streaming/flake.nix packages/streaming/nix/*.nix",
+    "fmt:check": "bun fmt --no-script --check && rustfmt --config-path packages/core/rust/rustfmt.toml --check packages/core/rust/src/lib.rs packages/core/rust/contract/src/lib.rs packages/core/rust/contract/src/bin/types.rs && rustfmt --edition 2024 --check packages/streaming/rust/src/lib.rs packages/streaming/rust/src/main.rs && nixfmt --check flake.nix nix/app.nix nix/native-shell.nix packages/core/nix/expo-check.nix packages/streaming/flake.nix packages/streaming/nix/*.nix",
     "check": "bun run --workspaces --if-present check",
     "lint": "bun run --workspaces --if-present lint",
     "test": "bun test",
@@ -32,7 +36,8 @@
     "mobile:doctor": "bun run --filter @stremio/mobile doctor",
     "mobile:export:web": "bun run --filter @stremio/mobile export:web",
     "mobile:export:native": "bun run --filter @stremio/mobile export:native",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "start:bundled": "bun packages/streaming/platform/web/bundled.ts start"
   },
   "devDependencies": {
     "@types/bun": "^1.4.0",

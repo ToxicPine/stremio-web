@@ -1,0 +1,5 @@
+-keep class org.stremio.streaming.generated.** { *; }
+-keep class com.sun.jna.** { *; }
+-keep class org.stremio.streaming.StremioStreamingModule { *; }
+-keep class org.stremio.streaming.StreamingTls { *; }
+-keep, includedescriptorclasses class org.rustls.platformverifier.** { *; }

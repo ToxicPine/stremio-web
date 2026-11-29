@@ -3,6 +3,7 @@
   system,
   defaultShell,
   coreAndroid,
+  streamingAndroid,
 }:
 let
   androidPackages = pkgs.androidenv.composeAndroidPackages {
@@ -65,6 +66,7 @@ pkgs.mkShellNoCC {
   EXPO_NO_TELEMETRY = "1";
   shellHook = ''
     ln -sfn ${coreAndroid} packages/core/result-android
+    ln -sfn ${streamingAndroid} packages/streaming/result-android
     export GRADLE_OPTS="''${GRADLE_OPTS:+''${GRADLE_OPTS} }-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/build-tools/37.0.0/aapt2 -Dorg.gradle.project.android.cmakeVersion=${pkgs.cmake.version}"
   ''
   + pkgs.lib.optionalString (system == "aarch64-linux") ''

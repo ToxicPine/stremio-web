@@ -5,6 +5,7 @@ import { defineConfig, searchForWorkspaceRoot } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 
 import viteReact from '@vitejs/plugin-react'
+import { streamingBuild } from '../../packages/streaming/platform/web/vite.ts'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -18,7 +19,11 @@ const config = defineConfig({
       ],
     },
   },
-  plugins: [tanstackStart(), viteReact()],
+  plugins: [
+    streamingBuild(process.env.STREMIO_STREAMING_MODE),
+    tanstackStart(),
+    viteReact(),
+  ],
 })
 
 export default config
