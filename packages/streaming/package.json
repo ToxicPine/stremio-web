@@ -1,0 +1,27 @@
+{
+  "name": "@stremio/streaming",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun check --no-script",
+    "lint": "bun lint --no-script --max-warnings 0"
+  },
+  "exports": {
+    "./vite": "./platform/web/vite.ts",
+    "./capabilities": "./platform/web/capabilities.ts",
+    "./android": "./platform/android/index.ts"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "vite": "*"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  }
+}

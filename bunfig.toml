@@ -5,6 +5,7 @@ ignorePatterns = [
   "LICENSE.md",
   "apps/web/src/routeTree.gen.ts",
   "packages/core/rust/",
+  "packages/streaming/rust/",
   ".agents/",
   ".claude/",
   "apps/*/ios/",

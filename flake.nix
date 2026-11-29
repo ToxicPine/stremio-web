@@ -7,6 +7,9 @@
     bun2nix.inputs.nixpkgs.follows = "nixpkgs";
     core.url = "path:./packages/core";
     core.inputs.nixpkgs.follows = "nixpkgs";
+    streaming.url = "path:./packages/streaming";
+    streaming.inputs.core.follows = "core";
+    streaming.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -14,6 +17,7 @@
       self,
       nixpkgs,
       core,
+      streaming,
       ...
     }:
     let
@@ -26,7 +30,10 @@
         system:
         import nixpkgs {
           inherit system;
-          overlays = [ core.overlays.default ];
+          overlays = [
+            core.inputs.rust-overlay.overlays.default
+            core.overlays.default
+          ];
           config = {
             allowUnfree = true;
             android_sdk.accept_license = true;
@@ -35,17 +42,34 @@
     in
     {
       overlays.default = core.overlays.default;
-      checks = core.checks;
+      checks = forAllSystems (
+        system:
+        core.checks.${system}
+        // {
+          streaming-expo = streaming.checks.${system}.expo;
+          streaming-backend = streaming.checks.${system}.backend;
+          streaming-media = streaming.checks.${system}.media;
+        }
+      );
       packages = forAllSystems (
         system:
         let
           pkgs = pkgsFor system;
         in
         {
-          default = pkgs.callPackage ./nix/app.nix {
+          default = self.packages.${system}.web-bundled;
+          streaming = streaming.packages.${system}.backend;
+          streaming-media = streaming.packages.${system}.media;
+          streaming-android = streaming.packages.${system}.android;
+          web-external = pkgs.callPackage ./nix/app.nix {
+            bundledStreaming = false;
             bun2nix = self.packages.${system}.bun2nix;
             stremio-core-web = core.packages.${system}.bindings;
             rustfmt = core.packages.${system}.rustfmt;
+          };
+          web-bundled = self.packages.${system}.web-external.override {
+            bundledStreaming = true;
+            streaming = self.packages.${system}.streaming;
           };
           stremio-core-web = core.packages.${system}.bindings;
           bun = pkgs.bun;
@@ -60,6 +84,8 @@
           defaultShell = pkgs.mkShell {
             packages = [
               pkgs.bun
+              pkgs.nixfmt
+              self.packages.${system}.streaming
               self.packages.${system}.bun2nix
               core.packages.${system}.rustfmt
               (pkgs.callPackage ./nix/npm.nix { bun = pkgs.bun; })
@@ -83,6 +109,7 @@
           native = import ./nix/native-shell.nix {
             inherit pkgs system defaultShell;
             coreAndroid = core.packages.${system}.android;
+            streamingAndroid = self.packages.${system}.streaming-android;
           };
         }
       );

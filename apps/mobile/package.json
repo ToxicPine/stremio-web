@@ -7,6 +7,7 @@
     "@expo/ui": "~58.0.30",
     "@standard-schema/spec": "^1.1.0",
     "@stremio/core": "workspace:*",
+    "@stremio/streaming": "workspace:*",
     "@tamagui/config": "3.3.3",
     "@tanstack/react-form": "^1.33.6",
     "expo": "^58.1.0",
@@ -38,12 +39,11 @@
   "scripts": {
     "start": "bunx --bun @expo/agent-cli start --dev-client",
     "android": "bunx --bun @expo/agent-cli dev --android",
-    "ios": "bunx --bun @expo/agent-cli dev --ios",
     "web": "bunx --bun @expo/agent-cli start --web",
     "doctor": "bunx --bun @expo/agent-cli doctor",
     "export:web": "bunx --bun @expo/agent-cli export --platform web",
-    "export:native": "bunx --bun @expo/agent-cli export --platform ios --platform android --output-dir dist/native",
-    "check": "bun check --no-script && bun check --no-script -p tsconfig.ios.json && bun check --no-script -p tsconfig.android.json && bun check --no-script -p tsconfig.web.json",
+    "export:native": "bunx --bun @expo/agent-cli export --platform android --output-dir dist/native",
+    "check": "bun check --no-script && bun check --no-script -p tsconfig.android.json && bun check --no-script -p tsconfig.web.json",
     "lint": "bun lint --no-script --max-warnings 0"
   },
   "expo": {

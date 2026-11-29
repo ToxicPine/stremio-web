@@ -5,6 +5,10 @@
   bun2nix,
   rustfmt,
   stremio-core-web,
+  makeWrapper,
+  nixfmt,
+  bundledStreaming ? false,
+  streaming ? null,
 }:
 
 stdenvNoCC.mkDerivation {
@@ -21,6 +25,8 @@ stdenvNoCC.mkDerivation {
         ".tanstack"
         "result-core"
         "result-android"
+        "result-backend"
+        "result-media"
         "result"
       ]);
   };
@@ -30,6 +36,8 @@ stdenvNoCC.mkDerivation {
     bun2nix
     bun2nix.hook
     rustfmt
+    makeWrapper
+    nixfmt
   ];
   bunDeps = bun2nix.fetchBunDeps {
     bunNix = ./dependencies.nix;
@@ -45,6 +53,7 @@ stdenvNoCC.mkDerivation {
     "--backend=copyfile"
   ];
   dontRunLifecycleScripts = true;
+  STREMIO_STREAMING_MODE = if bundledStreaming then "bundled" else "external";
   preBuild = "ln -sfn ${stremio-core-web} packages/core/result-core";
 
   buildPhase = ''
@@ -59,7 +68,14 @@ stdenvNoCC.mkDerivation {
     cp -R apps/web/dist apps/web/package.json $out/apps/web/
     cp apps/mobile/package.json $out/apps/mobile/
     cp -R packages/core $out/packages/
+    mkdir -p $out/packages/streaming/platform
+    cp -R packages/streaming/platform/web $out/packages/streaming/platform/
     cp -R node_modules package.json tsconfig.base.json $out/
+    makeWrapper ${bun}/bin/bun $out/bin/stremio-web \
+      --add-flags "$out/packages/streaming/platform/web/${
+        if bundledStreaming then "bundled" else "external"
+      }.ts start" \
+      ${lib.optionalString bundledStreaming "--set STREMIO_STREAMING_COMMAND ${streaming}/bin/stremio-streaming"}
     runHook postInstall
   '';
 }

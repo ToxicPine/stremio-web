@@ -17,6 +17,7 @@
         "@expo/ui": "~58.0.30",
         "@standard-schema/spec": "^1.1.0",
         "@stremio/core": "workspace:*",
+        "@stremio/streaming": "workspace:*",
         "@tamagui/config": "3.3.3",
         "@tanstack/react-form": "^1.33.6",
         "expo": "^58.1.0",
@@ -75,6 +76,18 @@
       },
       "optionalPeers": [
         "expo",
+      ],
+    },
+    "packages/streaming": {
+      "name": "@stremio/streaming",
+      "version": "0.1.0",
+      "peerDependencies": {
+        "expo": "*",
+        "vite": "*",
+      },
+      "optionalPeers": [
+        "expo",
+        "vite",
       ],
     },
   },
@@ -579,6 +592,8 @@
     "@stremio/core": ["@stremio/core@workspace:packages/core"],
 
     "@stremio/mobile": ["@stremio/mobile@workspace:apps/mobile"],
+
+    "@stremio/streaming": ["@stremio/streaming@workspace:packages/streaming"],
 
     "@stremio/web": ["@stremio/web@workspace:apps/web"],
 

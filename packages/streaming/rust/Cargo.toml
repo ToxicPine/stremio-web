@@ -1,0 +1,50 @@
+[package]
+name = "stremio-streaming"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[[bin]]
+name = "stremio-streaming"
+path = "src/main.rs"
+required-features = ["service"]
+
+[features]
+default = ["service"]
+service = ["media", "dep:librqbit", "dep:librqbit-core", "dep:sha1w", "dep:rustls", "dep:tokio", "dep:tokio-util", "dep:axum", "dep:reqwest", "dep:url", "dep:hex", "dep:anyhow", "dep:mime_guess", "dep:getrandom"]
+media = ["dep:ffmpeg-next", "dep:uniffi", "dep:thiserror", "dep:serde", "dep:serde_json"]
+static-media = ["service", "ffmpeg-next/static"]
+
+[dependencies]
+librqbit = { version = "=9.1.0", default-features = false, optional = true }
+# Rustls uses Ring; rqbit's historically named sha1-ring feature uses AWS-LC.
+# Both build from source across the native targets without system OpenSSL.
+librqbit-core = { version = "=9.1.0", default-features = false, features = ["sha1-ring"], optional = true }
+sha1w = { package = "librqbit-sha1-wrapper", version = "=9.1.0", default-features = false, features = ["sha1-ring"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "fs", "sync", "signal", "time"], optional = true }
+tokio-util = { version = "0.7", features = ["io"], optional = true }
+axum = { version = "0.8", features = ["json"], optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "stream", "json"], optional = true }
+url = { version = "2", optional = true }
+hex = { version = "0.4", optional = true }
+anyhow = { version = "1", optional = true }
+mime_guess = { version = "2", optional = true }
+getrandom = { version = "0.4", optional = true }
+ffmpeg-next = { version = "=9.1.0", default-features = false, features = ["format"], optional = true }
+uniffi = { version = "=0.33.0", optional = true }
+thiserror = { version = "2", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+
+[workspace]
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "=0.22.4"
+rustls-platform-verifier = "=0.7.1"
+
+[dev-dependencies]
+tempfile = "3"

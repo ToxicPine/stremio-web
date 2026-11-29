@@ -1,0 +1,5 @@
+[bindings.kotlin]
+package_name = "org.stremio.streaming.generated"
+cdylib_name = "stremio_streaming"
+android = true
+java_8_compatible = true
