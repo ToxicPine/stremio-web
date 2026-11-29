@@ -34,12 +34,6 @@ let
       '';
   });
   androidSdk = "${androidSdkPackage}/libexec/android-sdk";
-  appleTools = pkgs.runCommand "xcode-tools" { } ''
-    mkdir -p $out/bin
-    for tool in xcodebuild xcrun xcode-select codesign security plutil; do
-      ln -s /usr/bin/$tool $out/bin/$tool
-    done
-  '';
 in
 pkgs.mkShellNoCC {
   inputsFrom = [ defaultShell ];
@@ -55,9 +49,7 @@ pkgs.mkShellNoCC {
     pkgs.pkg-config
   ]
   ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-    pkgs.cocoapods
     pkgs.watchman
-    appleTools
   ];
   ANDROID_HOME = androidSdk;
   ANDROID_SDK_ROOT = androidSdk;
@@ -71,16 +63,5 @@ pkgs.mkShellNoCC {
   ''
   + pkgs.lib.optionalString (system == "aarch64-linux") ''
     echo "ARM Linux: SDK/JDK and native adb are available; Google's x86-64 build-tools/NDK require an x86-64 Linux or macOS build host." >&2
-  ''
-  + pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
-    if [[ -z "''${DEVELOPER_DIR:-}" ]]; then
-      DEVELOPER_DIR="$(/usr/bin/xcode-select --print-path 2>/dev/null || true)"
-      export DEVELOPER_DIR
-    fi
-    if [[ ! -x "''${DEVELOPER_DIR}/usr/bin/xcodebuild" ]]; then
-      echo "Install full Xcode, complete its first-launch setup, and select it with xcode-select or DEVELOPER_DIR for iOS builds." >&2
-    fi
-    # Resolve Apple SDKs through the selected Xcode, not Nix's macOS SDK.
-    unset SDKROOT
   '';
 }

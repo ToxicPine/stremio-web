@@ -31,7 +31,6 @@
     "agents:setup": "cd apps/mobile && bunx --bun @expo/agent-cli agents:setup --yes --project --agent codex --agent claude-code --no-agents-md",
     "mobile:start": "bun run --filter @stremio/mobile start",
     "mobile:android": "bun run --filter @stremio/mobile android",
-    "mobile:ios": "bun run --filter @stremio/mobile ios",
     "mobile:web": "bun run --filter @stremio/mobile web",
     "mobile:doctor": "bun run --filter @stremio/mobile doctor",
     "mobile:export:web": "bun run --filter @stremio/mobile export:web",

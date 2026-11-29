@@ -14,13 +14,9 @@ const config: ExpoConfig = {
   slug: 'stremio',
   version: '1.0.0',
   scheme: 'stremio',
+  platforms: ['android', 'web'],
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
-  ios: {
-    bundleIdentifier: 'com.example.expobuntemplate',
-    supportsTablet: true,
-    infoPlist: { ITSAppUsesNonExemptEncryption: false },
-  },
   android: {
     package: 'com.example.expobuntemplate',
     // Off: with it, Android 16 delivers Back to no handler of React Native's, and
