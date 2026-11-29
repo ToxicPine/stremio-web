@@ -1,0 +1,6 @@
+node_modules/
+result-core
+result-android
+target/
+.gradle/
+build/

@@ -1,0 +1,122 @@
+diff --git a/build/Image.js b/build/Image.js
+index a369a086c390ca850809a107e6b82a030feb0c13..41665a0d6e97f31dfffbe15ff9fc4a9ac2f26469 100644
+--- a/build/Image.js
++++ b/build/Image.js
+@@ -206,7 +206,7 @@ async function maybeWarnAboutInstallingSharpAsync() {
+     }
+     if (_env.env.EXPO_IMAGE_UTILS_DEBUG && !hasWarned && !await _sharp.isAvailableAsync()) {
+         hasWarned = true;
+-        console.warn(_chalk().default.yellow(`Using node to generate images. This is much slower than using native packages.\n\u203A Optionally you can stop the process and try again after successfully running \`npm install -g sharp-cli\`.\n`));
++        console.warn(_chalk().default.yellow(`Using Jimp to generate images. This is much slower than using native packages.\n\u203A Optionally install a compatible project dependency with \`bun add --dev sharp-cli@^5.2.0\`.\n`));
+     }
+ }
+ const types = {
+diff --git a/build/sharp.js b/build/sharp.js
+index 9dcae83345b82669a4c617ff7665d87d11b7fc6d..11b10f58439aed55b7759aad5088d10fa7070651 100644
+--- a/build/sharp.js
++++ b/build/sharp.js
+@@ -110,7 +110,8 @@ async function isAvailableAsync() {
+ async function sharpAsync(options, commands = []) {
+     const bin = await findSharpBinAsync();
+     try {
+-        const { stdout } = await (0, _spawnasync().default)(bin, [
++        const { stdout } = await (0, _spawnasync().default)(process.execPath, [
++            bin,
+             ...getOptions(options),
+             ...getCommandOptions(commands)
+         ]);
+@@ -153,67 +154,48 @@ function getCommandOptions(commands) {
+     }
+     return args;
+ }
+-let _sharpBin = null;
++let _sharpBin;
+ let _sharpInstance = null;
+ async function findSharpBinAsync() {
+-    if (_sharpBin) return _sharpBin;
++    if (_sharpBin !== undefined) return _sharpBin;
++    // Cache absence too. Only use this project's dependency tree, including workspaces.
++    _sharpBin = '';
+     try {
+-        let sharpCliPackagePath;
+-        try {
+-            sharpCliPackagePath = (0, _requireutils().resolveGlobal)('sharp-cli/package.json');
+-        } catch  {
+-            sharpCliPackagePath = require.resolve('sharp-cli/package.json');
+-        }
+-        let sharpPath = null;
+-        if (sharpCliPackagePath) {
+-            sharpPath = (0, _requireutils().resolveFrom)(sharpCliPackagePath, 'sharp');
+-            if (!sharpPath) {
+-                throw Object.assign(new Error(`"sharp" not found, while resolving from "${sharpCliPackagePath}"`), {
+-                    code: 'MODULE_NOT_FOUND'
+-                });
+-            }
+-        }
++        const resolveOptions = { skipNodePath: true };
++        const sharpCliPackagePath = (0, _requireutils().resolveFrom)(process.cwd(), 'sharp-cli/package.json', resolveOptions);
++        if (!sharpCliPackagePath) return _sharpBin;
++        const sharpPackagePath = (0, _requireutils().resolveFrom)(_path().default.dirname(sharpCliPackagePath), 'sharp/package.json', resolveOptions);
++        if (!sharpPackagePath) return _sharpBin;
+         const sharpCliPackage = require(sharpCliPackagePath);
+-        const sharpInstance = sharpPath ? require(sharpPath) : null;
+-        if (sharpCliPackagePath && _semver().default.satisfies(sharpCliPackage.version, SHARP_REQUIRED_VERSION) && typeof sharpCliPackage.bin.sharp === 'string' && typeof _sharpInstance?.versions?.vips === 'string') {
++        if (!_semver().default.satisfies(sharpCliPackage.version, SHARP_REQUIRED_VERSION)) {
++            showVersionMismatchWarning(SHARP_REQUIRED_VERSION, sharpCliPackage.version);
++            return _sharpBin;
++        }
++        const sharpInstance = require(_path().default.dirname(sharpPackagePath));
++        if (typeof sharpCliPackage.bin?.sharp === 'string' && typeof sharpInstance?.versions?.vips === 'string') {
+             _sharpBin = _path().default.join(_path().default.dirname(sharpCliPackagePath), sharpCliPackage.bin.sharp);
+             _sharpInstance = sharpInstance;
+             return _sharpBin;
+         }
+     } catch (error) {
+-        _sharpBin = null;
+         _sharpInstance = null;
+-        // `sharp-cli` and/or `sharp` modules could not be found, falling back to global binary only
++        // Optional local acceleration failed; the caller falls back to bundled Jimp.
+         if (_env.env.EXPO_IMAGE_UTILS_DEBUG) {
+             console.warn('Sharp could not be loaded, reason:', error);
+         }
+     }
+-    let installedCliVersion;
+-    try {
+-        installedCliVersion = (await (0, _spawnasync().default)('sharp', [
+-            '--version'
+-        ])).stdout.toString().trim();
+-    } catch  {
+-        return '';
+-    }
+-    if (!_semver().default.satisfies(installedCliVersion, SHARP_REQUIRED_VERSION)) {
+-        showVersionMismatchWarning(SHARP_REQUIRED_VERSION, installedCliVersion);
+-        return '';
+-    }
+-    // Use the `sharp-cli` reference from PATH
+-    _sharpBin = 'sharp';
+     return _sharpBin;
+ }
+ async function findSharpInstanceAsync() {
+     if (_env.env.EXPO_IMAGE_UTILS_NO_SHARP) {
+-        throw new Error('Global instance of sharp-cli cannot be retrieved because sharp-cli has been disabled with the environment variable `EXPO_IMAGE_UTILS_NO_SHARP`');
++        throw new Error('Local sharp-cli has been disabled with the environment variable `EXPO_IMAGE_UTILS_NO_SHARP`');
+     }
+     // Return the cached instance
+     if (_sharpInstance) return _sharpInstance;
+     // Resolve `sharp-cli` and `sharp`, this also loads the sharp module if it can be found
+     await findSharpBinAsync();
+     if (!_sharpInstance) {
+-        throw new Error(`Failed to find the instance of sharp used by the global sharp-cli package.`);
++        throw new Error(`Failed to find the instance of sharp used by the project's sharp-cli package.`);
+     }
+     return _sharpInstance;
+ }
+@@ -224,7 +206,7 @@ function showVersionMismatchWarning(requiredCliVersion, installedCliVersion) {
+     }
+     console.warn([
+         _chalk().default.yellow(`Expo supports version "${requiredCliVersion}" of \`sharp-cli\`, current version: "${installedCliVersion}".`),
+-        _chalk().default.yellow.dim(`If you can remove or upgrade using \`npm (un)install -g sharp-cli@${requiredCliVersion}\`.`),
++        _chalk().default.yellow.dim(`Install a compatible project dependency with \`bun add --dev sharp-cli@${requiredCliVersion}\`.`),
+         _chalk().default.yellow.dim(`Or disable \`sharp-cli\` with \`EXPO_IMAGE_UTILS_NO_SHARP=1\`.`)
+     ].join('\n'));
+     versionMismatchWarningShown = true;

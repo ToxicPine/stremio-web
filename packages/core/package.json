@@ -1,0 +1,34 @@
+{
+  "name": "@stremio/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#core/*": "./result-core/*"
+  },
+  "exports": {
+    ".": {
+      "react-native": "./platform/android/index.ts",
+      "default": "./platform/web/index.ts"
+    }
+  },
+  "scripts": {
+    "check": "bun check --no-script",
+    "lint": "bun lint --no-script --max-warnings 0",
+    "test": "bun test",
+    "build:bindings": "nix build .#bindings --out-link result-core",
+    "build:android": "nix build .#android --out-link result-android"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "typescript": "^6.0.2"
+  },
+  "peerDependencies": {
+    "expo": "~58.0.26"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    }
+  }
+}

@@ -1,6 +1,48 @@
-/node_modules
-/build
-/yarn.lock
-/npm-debug.log
+# Dependencies and local tooling
+node_modules/
 .DS_Store
-.prettierignore
+*.local
+.env
+.env*.local
+*.tsbuildinfo
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# TanStack / Vite / Nix outputs
+dist/
+dist-ssr/
+.nitro/
+.tanstack/
+.wrangler/
+.output/
+.vinxi/
+__unconfig*
+todos.json
+result
+result-core
+result-android
+
+# Expo, Metro, and Tamagui outputs
+.expo/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+.tamagui/
+tamagui.generated.css
+
+# Generated native projects, build files, and credentials
+/apps/*/ios/
+/apps/*/android/
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+.env.eas-simulator
+
+# The template's tracked Expo/Bun flag contains no credentials.
+!apps/mobile/.env

@@ -1,0 +1,5 @@
+[bindings.kotlin]
+package_name = "org.stremio.core.generated"
+cdylib_name = "stremio_core_bridge"
+android = true
+java_8_compatible = true

@@ -1,0 +1,105 @@
+{
+  "nodes": {
+    "bun-darwin-aarch64": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-rpy2RPUMMQC1Ig6IcoKkhAdcIY4OInBri4ww9iUO+CQ=",
+        "type": "file",
+        "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-darwin-aarch64.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-darwin-aarch64.zip"
+      }
+    },
+    "bun-linux-aarch64": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-dImtnZOUGksA67Lhz2iT7CbLIdETGcbIX8YStwFab98=",
+        "type": "file",
+        "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-aarch64.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-aarch64.zip"
+      }
+    },
+    "bun-linux-x64-baseline": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-4AOYYADtWgi1PxBIDmxexPGekHLlKGmCT/H+al4U+Jc=",
+        "type": "file",
+        "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-x64-baseline.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-x64-baseline.zip"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795866654,
+        "narHash": "sha256-GQaco7rqSvNRvle/ovUilH8+DOKHQCsgecY0SHQp0Ww=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "89db5ee865dba0736efc680a51a726e7fb4152d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "bun-darwin-aarch64": "bun-darwin-aarch64",
+        "bun-linux-aarch64": "bun-linux-aarch64",
+        "bun-linux-x64-baseline": "bun-linux-x64-baseline",
+        "nixpkgs": "nixpkgs",
+        "rust-overlay": "rust-overlay",
+        "stremio-core": "stremio-core"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795860178,
+        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "stremio-core": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795705141,
+        "narHash": "sha256-TyIkFPOHfSeFwaC9qfTDZPkXrE0Rmy5esLErBMQJWzE=",
+        "owner": "Stremio",
+        "repo": "stremio-core",
+        "rev": "9d3dee7f58f5a8931039d220a27c4590769231c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Stremio",
+        "repo": "stremio-core",
+        "rev": "9d3dee7f58f5a8931039d220a27c4590769231c8",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

@@ -1,0 +1,55 @@
+{
+  "name": "@stremio/mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/material-symbols": "^0.1.1",
+    "@expo/ui": "~58.0.29",
+    "@standard-schema/spec": "^1.1.0",
+    "@tamagui/config": "3.3.3",
+    "@tanstack/react-form": "^1.33.6",
+    "expo": "~58.0.26",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.21",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.32",
+    "expo-splash-screen": "~58.0.14",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-web": "~0.21.4",
+    "tamagui": "3.3.3",
+    "zod": "^4.6.7",
+    "@stremio/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@expo/agent-cli": "1.0.35",
+    "@tamagui/metro-plugin": "3.3.3",
+    "@tamagui/static": "3.3.3",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "~19.3.3",
+    "sharp-cli": "5.3.0"
+  },
+  "scripts": {
+    "start": "bunx --bun @expo/agent-cli start --dev-client",
+    "android": "bunx --bun @expo/agent-cli dev --android",
+    "ios": "bunx --bun @expo/agent-cli dev --ios",
+    "web": "bunx --bun @expo/agent-cli start --web",
+    "doctor": "bunx --bun @expo/agent-cli doctor",
+    "export:web": "bunx --bun @expo/agent-cli export --platform web",
+    "export:native": "bunx --bun @expo/agent-cli export --platform ios --platform android --output-dir dist/native",
+    "check": "bun check --no-script && bun check --no-script -p tsconfig.ios.json && bun check --no-script -p tsconfig.android.json && bun check --no-script -p tsconfig.web.json",
+    "lint": "bun lint --no-script --max-warnings 0"
+  },
+  "expo": {
+    "agent-cli": {
+      "target": "dev-build"
+    }
+  },
+  "private": true
+}

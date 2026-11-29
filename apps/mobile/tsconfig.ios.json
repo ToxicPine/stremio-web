@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleSuffixes": [".ios", ".native", ""]
+  },
+  "include": [
+    "index.ts",
+    "src/app/**/*",
+    "src/**/*.d.ts",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "ios",
+    "android",
+    "tests",
+    "**/*.android.*",
+    "**/*.web.*"
+  ]
+}

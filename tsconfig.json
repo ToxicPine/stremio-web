@@ -1,23 +1,24 @@
 {
-    "compilerOptions": {
-        "lib": ["ESNext", "DOM", "DOM.Iterable"],
-        "jsx": "react",
-        "rootDir": "./src",
-        "outDir": "./dist",
-        "module": "nodenext",
-        "moduleResolution": "nodenext",
-        "types": ["node"],
-        "paths": {
-            "stremio/*": ["./src/*"],
-        },
-        "resolveJsonModule": true,
-        "esModuleInterop": true,
-        "allowJs": true,
-        "checkJs": false,
-        "noEmit": false,
-        "strict": true,
+  "files": [],
+  "include": [],
+  "references": [
+    {
+      "path": "./apps/web"
     },
-    "include": [
-        "src/",
-    ]
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./apps/mobile"
+    },
+    {
+      "path": "./apps/mobile/tsconfig.ios.json"
+    },
+    {
+      "path": "./apps/mobile/tsconfig.android.json"
+    },
+    {
+      "path": "./apps/mobile/tsconfig.web.json"
+    }
+  ]
 }

@@ -1,0 +1,29 @@
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+
+group = 'org.stremio.core'
+version = '0.1.0'
+
+expoModule { v2 true }
+
+def artifacts = file('../../result-android')
+if (!new File(artifacts, 'jniLibs').isDirectory()) {
+  throw new GradleException('Build the Rust bridge first: nix develop .#native (from the workspace root)')
+}
+
+android {
+  namespace 'org.stremio.core'
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+    consumerProguardFiles 'consumer-rules.pro'
+  }
+  sourceSets.main {
+    java.srcDir new File(artifacts, 'kotlin')
+    jniLibs.srcDir new File(artifacts, 'jniLibs')
+  }
+}
+
+dependencies {
+  implementation 'net.java.dev.jna:jna:5.18.1@aar'
+}

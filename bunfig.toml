@@ -1,0 +1,64 @@
+[fmt]
+semi = false
+singleQuote = true
+ignorePatterns = [
+  "LICENSE.md",
+  "apps/web/src/routeTree.gen.ts",
+  "packages/core/rust/",
+  ".agents/",
+  ".claude/",
+  "apps/*/ios/",
+  "apps/*/android/",
+  "apps/mobile/tamagui.generated.css",
+]
+
+[lint]
+ignorePatterns = [
+  ".agents/",
+  ".expo/",
+  ".tamagui/",
+  "dist/",
+  "apps/*/ios/",
+  "apps/*/android/",
+]
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"@typescript-eslint/no-empty-object-type" = [
+  "error",
+  { allowInterfaces = "with-single-extends" },
+]
+"react-hooks/rules-of-hooks" = "error"
+"react-hooks/exhaustive-deps" = "error"
+"react-hooks/component-hook-factories" = "error"
+"react-hooks/config" = "error"
+"react-hooks/error-boundaries" = "error"
+"react-hooks/gating" = "error"
+"react-hooks/globals" = "error"
+"react-hooks/immutability" = "error"
+"react-hooks/incompatible-library" = "error"
+"react-hooks/preserve-manual-memoization" = "error"
+"react-hooks/purity" = "error"
+"react-hooks/refs" = "error"
+"react-hooks/set-state-in-effect" = "error"
+"react-hooks/set-state-in-render" = "error"
+"react-hooks/static-components" = "error"
+"react-hooks/unsupported-syntax" = "error"
+"react-hooks/use-memo" = "error"
+# Types are proven, not asserted: no `as` (but `as const`), no `!`, no `any`.
+"@typescript-eslint/consistent-type-assertions" = [
+  "error",
+  { assertionStyle = "never" },
+]
+"@typescript-eslint/no-non-null-assertion" = "error"
+"@typescript-eslint/no-explicit-any" = "error"
+# React Native has no HTML tags to prefer: `role` is its accessibility prop on
+# every platform (`accessibilityRole` is the deprecated name, which Tamagui
+# passes to the DOM as it is).
+"jsx-a11y/prefer-tag-over-role" = "off"
+
+[install]
+# React Native and Metro expect one flat node_modules at the workspace root.
+linker = "hoisted"

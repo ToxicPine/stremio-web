@@ -1,0 +1,30 @@
+diff --git a/build/cli/4193.index.js b/build/cli/4193.index.js
+index 907e8a6b744b06fe96384336d3cb8d5b999b837b..10cbabf7247a58b8f0a2fccba81a846bc117c5f9 100644
+--- a/build/cli/4193.index.js
++++ b/build/cli/4193.index.js
+@@ -271,13 +271,14 @@ async function isManagedLinkAsync(linkPath) {
+     if (target == null) {
+         return false;
+     }
+-    const resolved = external_path_default().resolve(external_path_default().dirname(linkPath), target);
++    const resolved = external_path_default().resolve(await external_fs_default().promises.realpath(external_path_default().dirname(linkPath)), target);
+     return resolved.split((external_path_default()).sep).includes('node_modules');
+ }
+ async function createSymlinkAsync(skillPath, linkPath) {
+     // Relative targets survive moving the project. Windows turns them absolute,
+     // since junctions are the only directory link that needs no admin rights.
+-    const target = external_path_default().relative(external_path_default().dirname(linkPath), skillPath);
++    // The agent directory may be a symlink into the workspace root.
++    const target = external_path_default().relative(await external_fs_default().promises.realpath(external_path_default().dirname(linkPath)), skillPath);
+     await external_fs_default().promises.symlink(target, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
+ }
+ async function isLinkedToAsync(linkPath, skillPath) {
+@@ -285,7 +286,7 @@ async function isLinkedToAsync(linkPath, skillPath) {
+     if (target == null) {
+         return false;
+     }
+-    return external_path_default().resolve(external_path_default().dirname(linkPath), target) === external_path_default().resolve(skillPath);
++    return external_path_default().resolve(await external_fs_default().promises.realpath(external_path_default().dirname(linkPath)), target) === external_path_default().resolve(skillPath);
+ }
+ async function lstatAsync(filePath) {
+     return await external_fs_default().promises.lstat(filePath).catch(() => null);
