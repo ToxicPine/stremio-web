@@ -45,6 +45,6 @@
   "patchedDependencies": {
     "@expo/require-utils@58.0.6": "patches/@expo%2Frequire-utils@58.0.6.patch",
     "@expo/image-utils@0.12.7": "patches/@expo%2Fimage-utils@0.12.7.patch",
-    "@expo/agent-cli@1.0.35": "patches/@expo%2Fagent-cli@1.0.35.patch"
+    "@expo/agent-cli@1.0.36": "patches/@expo%2Fagent-cli@1.0.36.patch"
   }
 }

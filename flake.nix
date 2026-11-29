@@ -62,6 +62,7 @@
               pkgs.bun
               self.packages.${system}.bun2nix
               core.packages.${system}.rustfmt
+              (pkgs.callPackage ./nix/npm.nix { bun = pkgs.bun; })
             ];
             EXPO_NO_TELEMETRY = "1";
             env = pkgs.lib.optionalAttrs (system == "aarch64-linux") {
